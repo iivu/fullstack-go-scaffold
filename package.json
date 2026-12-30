@@ -1,0 +1,21 @@
+{
+  "name": "fullstack-go-scaffold",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "author": {
+    "name": "Leo Cheung",
+    "email": "leozhang621@gmail.com"
+  },
+  "scripts": {
+    "gen": "node scripts/gen-api.mjs",
+    "gen:client": "pnpm --filter @repo/api-client gen",
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "node scripts/dev.mjs api",
+    "dev:web": "node scripts/dev.mjs web",
+    "build": "node scripts/build.mjs",
+    "build:web": "pnpm --filter web build",
+    "test": "node scripts/check.mjs test",
+    "check": "node scripts/check.mjs",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

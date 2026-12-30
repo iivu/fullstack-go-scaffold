@@ -1,0 +1,8 @@
+syntax = "v1"
+
+type (
+	BaseResp {
+		Code int    `json:"code,example=0"`
+		Msg  string `json:"msg,example=ok"`
+	}
+)

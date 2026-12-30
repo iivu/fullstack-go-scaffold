@@ -1,0 +1,472 @@
+{
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "schemes": [
+    "http"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "description": "Minimal Polyglot Monorepo API contract shared between go-zero and TanStack Start",
+    "title": "Fullstack Go + TanStack Start MVP API",
+    "version": "1.0.0"
+  },
+  "host": "localhost:8888",
+  "basePath": "/",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health check endpoint",
+        "operationId": "healthCheck",
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/HealthResp"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/todos": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          "Todo"
+        ],
+        "summary": "List all todo items",
+        "operationId": "todoList",
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/ListTodosResp"
+            }
+          }
+        }
+      },
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          "Todo"
+        ],
+        "summary": "Create a new todo item",
+        "operationId": "todoCreate",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateTodoReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/CreateTodoResp"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/todos/{id}": {
+      "delete": {
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          "Todo"
+        ],
+        "summary": "Delete a todo item by ID",
+        "operationId": "todoDelete",
+        "parameters": [
+          {
+            "type": "integer",
+            "example": 1,
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/DeleteTodoResp"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/todos/{id}/toggle": {
+      "put": {
+        "consumes": [
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "tags": [
+          "Todo"
+        ],
+        "summary": "Toggle completion status of a todo item",
+        "operationId": "todoToggle",
+        "parameters": [
+          {
+            "type": "integer",
+            "example": 1,
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/ToggleTodoResp"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "BaseResp": {
+      "type": "object",
+      "required": [
+        "code",
+        "msg"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "example": 0
+        },
+        "msg": {
+          "type": "string",
+          "example": "ok"
+        }
+      }
+    },
+    "CreateTodoReq": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "example": "build-mvp"
+        }
+      }
+    },
+    "CreateTodoResp": {
+      "type": "object",
+      "required": [
+        "code",
+        "msg",
+        "data"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "example": 0
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "completed",
+            "createdAt"
+          ],
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "example": false
+            },
+            "createdAt": {
+              "type": "integer",
+              "example": 1735455600
+            },
+            "id": {
+              "type": "integer",
+              "example": 1
+            },
+            "title": {
+              "type": "string",
+              "example": "try-go-zero"
+            }
+          },
+          "$ref": "#/definitions/TodoItem"
+        },
+        "msg": {
+          "type": "string",
+          "example": "ok"
+        }
+      }
+    },
+    "DeleteTodoData": {
+      "type": "object",
+      "required": [
+        "ok"
+      ],
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "example": true
+        }
+      }
+    },
+    "DeleteTodoResp": {
+      "type": "object",
+      "required": [
+        "code",
+        "msg",
+        "data"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "example": 0
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "ok"
+          ],
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "example": true
+            }
+          },
+          "$ref": "#/definitions/DeleteTodoData"
+        },
+        "msg": {
+          "type": "string",
+          "example": "ok"
+        }
+      }
+    },
+    "HealthData": {
+      "type": "object",
+      "required": [
+        "status",
+        "timestamp"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "example": "ok"
+        },
+        "timestamp": {
+          "type": "integer",
+          "example": 1735455600
+        }
+      }
+    },
+    "HealthResp": {
+      "type": "object",
+      "required": [
+        "code",
+        "msg",
+        "data"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "example": 0
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "status",
+            "timestamp"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "example": "ok"
+            },
+            "timestamp": {
+              "type": "integer",
+              "example": 1735455600
+            }
+          },
+          "$ref": "#/definitions/HealthData"
+        },
+        "msg": {
+          "type": "string",
+          "example": "ok"
+        }
+      }
+    },
+    "ListTodosData": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TodoItem"
+          }
+        }
+      }
+    },
+    "ListTodosResp": {
+      "type": "object",
+      "required": [
+        "code",
+        "msg",
+        "data"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "example": 0
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TodoItem"
+              }
+            }
+          },
+          "$ref": "#/definitions/ListTodosData"
+        },
+        "msg": {
+          "type": "string",
+          "example": "ok"
+        }
+      }
+    },
+    "TodoIdReq": {
+      "type": "object"
+    },
+    "TodoItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "completed",
+        "createdAt"
+      ],
+      "properties": {
+        "completed": {
+          "type": "boolean",
+          "example": false
+        },
+        "createdAt": {
+          "type": "integer",
+          "example": 1735455600
+        },
+        "id": {
+          "type": "integer",
+          "example": 1
+        },
+        "title": {
+          "type": "string",
+          "example": "try-go-zero"
+        }
+      }
+    },
+    "ToggleTodoResp": {
+      "type": "object",
+      "required": [
+        "code",
+        "msg",
+        "data"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "example": 0
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "completed",
+            "createdAt"
+          ],
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "example": false
+            },
+            "createdAt": {
+              "type": "integer",
+              "example": 1735455600
+            },
+            "id": {
+              "type": "integer",
+              "example": 1
+            },
+            "title": {
+              "type": "string",
+              "example": "try-go-zero"
+            }
+          },
+          "$ref": "#/definitions/TodoItem"
+        },
+        "msg": {
+          "type": "string",
+          "example": "ok"
+        }
+      }
+    }
+  },
+  "x-date": "2026-12-29 17:15:16",
+  "x-description": "This is a goctl generated swagger file.",
+  "x-github": "https://github.com/zeromicro/go-zero",
+  "x-go-zero-doc": "https://go-zero.dev/",
+  "x-goctl-version": "1.11.0"
+}

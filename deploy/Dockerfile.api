@@ -1,0 +1,16 @@
+FROM golang:1.25-alpine AS builder
+
+WORKDIR /app
+COPY apps/api/go.mod apps/api/go.sum ./
+RUN go mod download
+COPY apps/api .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /app/api .
+
+FROM alpine:3.19
+RUN apk --no-cache add ca-certificates tzdata
+WORKDIR /app
+COPY --from=builder /app/api .
+COPY apps/api/etc ./etc
+
+EXPOSE 8888
+CMD ["./api", "-f", "etc/app.yaml"]

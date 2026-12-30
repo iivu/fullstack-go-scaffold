@@ -1,0 +1,95 @@
+syntax = "v1"
+
+info (
+	title:          "Fullstack Go + TanStack Start MVP API"
+	description:    "Minimal Polyglot Monorepo API contract shared between go-zero and TanStack Start"
+	version:        "1.0.0"
+	schemes:        "http"
+	host:           "localhost:8888"
+	basePath:       "/"
+	consumes:       "application/json"
+	produces:       "application/json"
+	useDefinitions: true
+)
+
+import "base.api"
+
+type (
+	HealthData {
+		Status    string `json:"status,example=ok"`
+		Timestamp int64  `json:"timestamp,example=1735455600"`
+	}
+	HealthResp {
+		BaseResp
+		Data HealthData `json:"data"`
+	}
+	TodoItem {
+		Id        int64  `json:"id,example=1"`
+		Title     string `json:"title,example=try-go-zero"`
+		Completed bool   `json:"completed,example=false"`
+		CreatedAt int64  `json:"createdAt,example=1735455600"`
+	}
+	ListTodosData {
+		Items []TodoItem `json:"items"`
+	}
+	ListTodosResp {
+		BaseResp
+		Data ListTodosData `json:"data"`
+	}
+	CreateTodoReq {
+		Title string `json:"title,example=build-mvp"`
+	}
+	CreateTodoResp {
+		BaseResp
+		Data TodoItem `json:"data"`
+	}
+	TodoIdReq {
+		Id int64 `path:"id,example=1"`
+	}
+	ToggleTodoResp {
+		BaseResp
+		Data TodoItem `json:"data"`
+	}
+	DeleteTodoData {
+		Ok bool `json:"ok,example=true"`
+	}
+	DeleteTodoResp {
+		BaseResp
+		Data DeleteTodoData `json:"data"`
+	}
+)
+
+@server (
+	group:  health
+	prefix: /api/v1
+	tags:   "Health"
+)
+service app {
+	@doc "Health check endpoint"
+	@handler Check
+	get /health returns (HealthResp)
+}
+
+@server (
+	group:  todo
+	prefix: /api/v1
+	tags:   "Todo"
+)
+service app {
+	@doc "List all todo items"
+	@handler List
+	get /todos returns (ListTodosResp)
+
+	@doc "Create a new todo item"
+	@handler Create
+	post /todos (CreateTodoReq) returns (CreateTodoResp)
+
+	@doc "Toggle completion status of a todo item"
+	@handler Toggle
+	put /todos/:id/toggle (TodoIdReq) returns (ToggleTodoResp)
+
+	@doc "Delete a todo item by ID"
+	@handler Delete
+	delete /todos/:id (TodoIdReq) returns (DeleteTodoResp)
+}
+
